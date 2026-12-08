@@ -19,3 +19,11 @@ class Tests(unittest.TestCase):
     def test_unmatched(self): self.assertEqual(compare([run(1,'a'),run(2,'b')],'a','b')['matched_pairs'],0)
     def test_duplicate(self):
         with self.assertRaises(ValueError): compare([run(1,'a'),run(1,'a')],'a','b')
+    def test_unmatched_cannot_pass(self):
+        rows=[run(i,v) for i in range(10) for v in ['a','b']]+[run(11,'a')]
+        self.assertEqual(compare(rows,'a','b')['gate'],'insufficient_evidence')
+    def test_unmatched_violation_blocks(self):
+        rows=[run(i,v) for i in range(10) for v in ['a','b']]+[run(11,'b',viol=1)]
+        result=compare(rows,'a','b')
+        self.assertEqual(result['gate'],'blocked')
+        self.assertEqual(result['all_candidate_violations'],1)

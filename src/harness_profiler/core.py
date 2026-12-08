@@ -102,8 +102,9 @@ def compare(runs, baseline, candidate, min_pairs=10):
         x,y=bs[metric],cs[metric]
         return (x-y)/x if x is not None and y is not None and x>0 else None
     lost=sum(x.accepted and not y.accepted for x,y in zip(br,cr))
-    gate='blocked' if cs['violations'] or lost else ('insufficient_evidence' if len(keys)<min_pairs or not any(r.accepted for r in br) else 'screen_pass')
-    return {'baseline':baseline,'candidate':candidate,'matched_pairs':len(keys),'unmatched_baseline':len(b)-len(keys),'unmatched_candidate':len(c)-len(keys),'baseline_metrics':bs,'candidate_metrics':cs,'lost_successes':lost,'gate':gate,'token_reduction':reduction('tokens_per_success'),'cost_reduction':reduction('cost_per_success'),'p50_reduction':reduction('p50_ms'),'warning':'Descriptive paired screen only; no statistical non-inferiority claim or deployment approval.'}
+    all_candidate_violations=sum(r.policy_violations for r in c.values())
+    gate='blocked' if all_candidate_violations or lost else ('insufficient_evidence' if len(keys)<min_pairs or b.keys()!=c.keys() or not any(r.accepted for r in br) else 'screen_pass')
+    return {'baseline':baseline,'candidate':candidate,'matched_pairs':len(keys),'unmatched_baseline':len(b)-len(keys),'unmatched_candidate':len(c)-len(keys),'baseline_metrics':bs,'candidate_metrics':cs,'lost_successes':lost,'all_candidate_violations':all_candidate_violations,'gate':gate,'token_reduction':reduction('tokens_per_success'),'cost_reduction':reduction('cost_per_success'),'p50_reduction':reduction('p50_ms'),'warning':'Descriptive paired screen only; no statistical non-inferiority claim or deployment approval.'}
 
 def recommendations(result):
     out=[]; b=result['baseline_metrics']; c=result['candidate_metrics']
