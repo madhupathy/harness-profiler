@@ -1,0 +1,2 @@
+# Security
+Do not send raw prompts, tool inputs, outputs, secrets, personal information or customer traces to this repository. Use approved opaque IDs. Trace metadata can itself be sensitive. Local processing is not a complete privacy solution. Do not execute trace text. No production deployment is authorized by a passing screening gate. Report vulnerabilities privately to the repository owner; do not publish sensitive reproduction data.

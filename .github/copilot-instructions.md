@@ -1,0 +1,1 @@
+Follow AGENTS.md and SECURITY.md. Keep the profiler independent of any execution framework. Add tests for measurement changes; do not infer missing usage or verified success from trace status.
