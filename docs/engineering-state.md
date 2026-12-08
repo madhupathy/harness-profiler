@@ -1,2 +1,4 @@
 # Engineering state
 v0.1.0 development: core, CLI and offline OTLP/HTTP JSON and Langfuse v2 adapters. Eighteen profiler unit tests passed locally. Gate rejects incomplete matched cohorts and any reported candidate policy violation, even unmatched. Ingestion requires complete application subtree and trusted independent verification metadata; nested model spans rejected; missing usage remains unknown; costs intentionally unknown. Live compatibility and coverage not established. Next: coverage diagnostics, provider instrumentation, repeated-trial uncertainty and CI. Do not enable production ingestion before privacy review.
+
+Additional regression: absent span kinds are omitted from active_ms, not added as observed zeros. Nineteen profiler unit tests passed locally. GitHub Actions configured for Python 3.11 and 3.13. Counts reflect observed calls, not guaranteed complete instrumentation.

@@ -27,3 +27,8 @@ class Tests(unittest.TestCase):
         result=compare(rows,'a','b')
         self.assertEqual(result['gate'],'blocked')
         self.assertEqual(result['all_candidate_violations'],1)
+    def test_missing_phase_is_not_observed_zero(self):
+        r=run(1,'a');r.spans=[]
+        p=profile(r)
+        self.assertEqual(p['active_ms'],{})
+        self.assertEqual(p['model_calls'],0)

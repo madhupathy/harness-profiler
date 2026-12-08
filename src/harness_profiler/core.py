@@ -77,7 +77,7 @@ def union_ms(intervals):
 def profile(r):
     groups=defaultdict(list)
     for s in r.spans: groups[s.kind].append((s.start_ms,s.end_ms))
-    return {'run_id':r.run_id,'wall_ms':r.wall_ms,'tokens':r.tokens,'model_calls':len(groups['model']),'tool_calls':len(groups['tool']), 'active_ms':{k:union_ms(v) for k,v in groups.items()}, 'unattributed_ms':r.wall_ms-union_ms([(s.start_ms,s.end_ms) for s in r.spans])}
+    return {'run_id':r.run_id,'wall_ms':r.wall_ms,'tokens':r.tokens,'model_calls':len(groups.get('model', [])),'tool_calls':len(groups.get('tool', [])), 'active_ms':{k:union_ms(v) for k,v in groups.items()}, 'unattributed_ms':r.wall_ms-union_ms([(s.start_ms,s.end_ms) for s in r.spans])}
 
 def percentile(values,p):
     return sorted(values)[max(0,math.ceil(len(values)*p)-1)] if values else None
